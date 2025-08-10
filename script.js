@@ -1,0 +1,21 @@
+const passwordInput = document.getElementById('password');
+const strengthText = document.getElementById('strength-text');
+
+passwordInput.addEventListener('input', () => {
+  const val = passwordInput.value;
+  let strength = 'Weak';
+  const strongRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+
+  if (val.length >= 8 && strongRegex.test(val)) {
+    strength = 'Strong';
+    strengthText.style.color = 'green';
+  } else if (val.length >= 6) {
+    strength = 'Medium';
+    strengthText.style.color = 'orange';
+  } else {
+    strength = 'Weak';
+    strengthText.style.color = 'red';
+  }
+
+  strengthText.textContent = `Strength: ${strength}`;
+});
